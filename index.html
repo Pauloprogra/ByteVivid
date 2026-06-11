@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ByteVivid | Sites Profissionais por Assinatura</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    
+    <style>
+      /* --- MODERN PROGRESSIVE COLOR VARIABLES --- */
+      :root {
+        --bg-primary: #0B0F19;
+        --bg-secondary: #111625;
+        --bg-tertiary: #171E30;
+        --card-bg: #151C2C;
+        --card-border: #1F2A45;
+        --card-hover-border: #2B3B60;
+        --text-primary: #FFFFFF;
+        --text-secondary: #94A3B8;
+        --brand-blue: #2563EB;
+        --brand-cyan: #06B6D4;
+        --brand-cyan-dim: rgba(6, 182, 212, 0.1);
+        --accent-green: #10B981;
+        --accent-red: #EF4444;
+        --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        --font-display: 'Outfit', sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+        --max-width: 1200px;
+        --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        --shadow-glow: 0 4px 20px rgba(37, 99, 235, 0.15);
+      }
+
+      /* --- GLOBAL RESET & TYPOGRAPHY --- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        background-color: var(--bg-primary);
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        background: none;
+        border: none;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      /* --- CUSTOM SCROLLBAR --- */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-primary);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--card-border);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--brand-blue);
+      }
+
+      /* --- BASE CONTAINERS & GRID UTILITIES --- */
+      .container {
+        width: 100%;
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+      }
+
+      /* --- NAVIGATION HEADER --- */
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(11, 15, 25, 0.82);
+        backdrop-filter: blur(12px);
+        border-b: 1px solid var(--card-border);
+        transition: var(--transition);
+      }
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 24px;
+        color: var(--text-primary);
+        transition: var(--transition);
+      }
+      .logo-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--brand-blue), var(--brand-cyan));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      }
+      .logo span {
+        color: var(--brand-blue);
+      }
+      .nav-links {
+        display: flex;
+        gap: 8px;
+      }
+      .nav-link {
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        transition: var(--transition);
+      }
+      .nav-link:hover, .nav-link.active {
+        color: var(--text-primary);
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: var(--transition);
+        white-space: nowrap;
+      }
+      .btn-primary {
+        background: var(--brand-blue);
+        color: var(--text-primary);
+        box-shadow: var(--shadow-glow);
+      }
+      .btn-primary:hover {
+        background: var(--brand-primary-hover);
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--card-border);
+        color: var(--text-secondary);
+      }
+      .btn-outline:hover {
+        border-color: var(--text-secondary);
+        color: var(--text-primary);
+      }
+
+      /* --- MOBILE BURGER --- */
+      .burger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        width: 30px;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+      .burger span {
+        height: 2px;
+        width: 100%;
+        background-color: var(--text-primary);
+        border-radius: 2px;
+        transition: var(--transition);
+      }
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--card-border);
+        padding: 24px;
+        z-index: 99;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      /* --- HERO SECTION --- */
+      .hero {
+        position: relative;
+        padding-top: 160px;
+        padding-bottom: 100px;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: -10%;
+        left: 20%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .hero-tagline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        background: rgba(37, 99, 235, 0.1);
+        border: 1px solid rgba(37, 99, 235, 0.2);
+        color: var(--brand-cyan);
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 24px;
+      }
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: 54px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        margin-bottom: 20px;
+      }
+      .hero-title span {
+        background: linear-gradient(to right, var(--brand-blue), var(--brand-cyan), var(--accent-green));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero-desc {
+        font-size: 18px;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 36px;
+        max-width: 540px;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 40px;
+      }
+      .hero-benefits {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .hero-benefit {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+      .hero-benefit span {
+        color: var(--accent-green);
+        font-weight: bold;
+      }
+
+      /* --- DEVICE PLAYGROUND --- */
+      .hero-visual {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+      }
+      .playground-tabs {
+        display: flex;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--card-border);
+        padding: 4px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+      }
+      .tab-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+      .tab-btn.active {
+        background: var(--brand-blue);
+        color: var(--text-primary);
+      }
+      .device-container {
+        width: 100%;
+        max-width: 440px;
+        aspect-ratio: 16/10;
+        background: #1e293b;
+        border-radius: 16px;
+        padding: 2px;
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+      }
+      .device-screen {
+        width: 100%;
+        height: 100%;
+        background: var(--bg-primary);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .device-bar {
+        height: 24px;
+        background: #0f172a;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--card-border);
+      }
+      .device-dots {
+        display: flex;
+        gap: 4px;
+      }
+      .device-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .device-domain {
+        font-family: var(--font-mono);
+        font-size: 8px;
+        color: var(--text-secondary);
+        letter-spacing: 0.5px;
+      }
+      .device-content {
+        flex: 1;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: var(--transition);
+        position: relative;
+        background-size: cover;
+        background-position: center;
+      }
+      .device-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 8px;
+        opacity: 0.9;
+      }
+      .device-logo {
+        font-weight: bold;
+      }
+      .device-hero-text {
+        text-align: center;
+        max-width: 260px;
+        margin: 0 auto;
+      }
+      .device-tag {
+        display: inline-block;
+        font-size: 7px;
+        font-weight: bold;
+        padding: 2px 6px;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.1);
+        margin-bottom: 6px;
+      }
+      .device-h1 {
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 4px;
+      }
+      .device-p {
+        font-size: 8px;
+        color: var(--text-secondary);
+        margin-bottom: 10px;
+      }
+      .device-btn {
+        display: inline-block;
+        font-size: 8px;
+        font-weight: bold;
+        padding: 5px 12px;
+        border-radius: 4px;
+        color: #FFF;
+      }
+      .device-footer {
+        display: flex;
+        justify-content: space-around;
+        font-size: 7px;
+        color: var(--text-secondary);
+        border-top: 1px solid rgba(255,255,255,0.05);
+        padding-top: 8px;
+      }
+
+      /* --- SECTION COMMON --- */
+      section {
+        padding: 100px 0;
+      }
+      .section-header {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 56px auto;
+      }
+      .section-tag {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--brand-cyan);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+        display: inline-block;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+      .section-desc {
+        color: var(--text-secondary);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      /* --- CARDS & SERVICES --- */
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 16px;
+        padding: 32px;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+      .card:hover {
+        border-color: var(--card-hover-border);
+        transform: translateY(-4px);
+      }
+      .card-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(37, 99, 235, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-bottom: 24px;
+        color: var(--brand-cyan);
+      }
+      .card-title {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .card-desc {
+        color: var(--text-secondary);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      /* --- RED WARNING SECTION --- */
+      .pain-stage {
+        background: var(--bg-secondary);
+      }
+      .pain-card {
+        border-left: 3px solid var(--accent-red);
+      }
+      .pain-card .card-icon {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--accent-red);
+      }
+      .solutions-banner {
+        margin-top: 48px;
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(6, 182, 212, 0.1));
+        border: 1px solid rgba(37, 99, 235, 0.2);
+        padding: 32px;
+        border-radius: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+      }
+      .sol-text h3 {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .sol-text p {
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+
+      /* --- PORTFOLIO & CASES --- */
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+      }
+      .portfolio-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+      }
+      .portfolio-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--card-hover-border);
+      }
+      .portfolio-img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        opacity: 0.8;
+        transition: var(--transition);
+      }
+      .portfolio-card:hover .portfolio-img {
+        opacity: 1;
+      }
+      .portfolio-info {
+        padding: 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .portfolio-tag {
+        font-family: var(--font-mono);
+        color: var(--brand-cyan);
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .portfolio-title {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .portfolio-desc {
+        color: var(--text-secondary);
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 20px;
+      }
+
+      /* --- PRICING SECTION --- */
+      .pricing-box {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 32px;
+        max-width: 960px;
+        margin: 0 auto;
+        background: var(--bg-secondary);
+        border: 1px solid var(--card-border);
+        border-radius: 24px;
+        padding: 48px;
+        align-items: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      }
+      .pricing-compare {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .compare-item {
+        padding: 16px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--card-border);
+      }
+      .compare-item.highlight {
+        background: rgba(37, 99, 235, 0.05);
+        border-color: rgba(37, 99, 235, 0.3);
+      }
+      .compare-title {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 4px;
+      }
+      .compare-price {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--text-primary);
+      }
+      .compare-price span {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+      .pricing-deal {
+        background: var(--bg-primary);
+        border: 1px solid rgba(6, 182, 212, 0.25);
+        border-radius: 16px;
+        padding: 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .pricing-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .pricing-plan {
+        font-weight: 700;
+        color: var(--brand-cyan);
+        background: var(--brand-cyan-dim);
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 12px;
+      }
+      .pricing-value {
+        font-family: var(--font-display);
+        font-size: 54px;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .pricing-value span {
+        font-size: 16px;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+      .pricing-features {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .pricing-feature {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+      .pricing-feature span {
+        color: var(--accent-green);
+        font-weight: bold;
+      }
+
+      /* --- TIMELINE HOW IT WORKS --- */
+      .timeline {
+        background: var(--bg-secondary);
+      }
+      .timeline-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+        position: relative;
+      }
+      .timeline-step {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 16px;
+        padding: 32px;
+        position: relative;
+      }
+      .step-num {
+        width: 36px;
+        height: 36px;
+        border-radius: 50px;
+        background: var(--brand-blue);
+        color: #FFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-weight: bold;
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+      .step-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+      .step-desc {
+        font-size: 14px;
+        color: var(--text-secondary);
+        line-height: 1.5;
+      }
+
+      /* --- FAQ ACCORDIONS --- */
+      .faq-box {
+        max-width: 760px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .faq-item {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .faq-trigger {
+        width: 100%;
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 16px;
+        color: var(--text-primary);
+        gap: 16px;
+      }
+      .faq-chevron {
+        transition: var(--transition);
+        color: var(--brand-cyan);
+      }
+      .faq-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        padding: 0 24px;
+        color: var(--text-secondary);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .faq-item.active .faq-chevron {
+        transform: rotate(90deg);
+      }
+      .faq-item.active .faq-content {
+        padding-bottom: 24px;
+      }
+
+      /* --- TESTIMONIALS --- */
+      .testimonials-section {
+        background: var(--bg-secondary);
+      }
+      .testimonial-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .testimonial-quote {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--text-secondary);
+        font-style: italic;
+        margin-bottom: 24px;
+      }
+      .testimonial-rating {
+        color: #FBBF24;
+        margin-bottom: 16px;
+        font-size: 14px;
+      }
+      .testimonial-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .testimonial-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--card-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: var(--brand-cyan);
+      }
+      .testimonial-name {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .testimonial-role {
+        font-size: 11px;
+        color: var(--text-secondary);
+      }
+
+      /* --- CONTACT FORM --- */
+      .contact-section {
+        position: relative;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 48px;
+        align-items: flex-start;
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .contact-item-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: rgba(37, 99, 235, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--brand-cyan);
+        font-size: 18px;
+      }
+      .contact-item-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 4px;
+      }
+      .contact-item-desc {
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+      .contact-form-box {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        padding: 40px;
+        border-radius: 20px;
+      }
+      .form-title {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .form-p {
+        color: var(--text-secondary);
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      .form-group {
+        margin-bottom: 16px;
+      }
+      .form-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+      }
+      .form-control {
+        width: 100%;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid var(--card-border);
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-family: inherit;
+        font-size: 14px;
+        color: #FFF;
+        transition: var(--transition);
+      }
+      .form-control:focus {
+        border-color: var(--brand-blue);
+        outline: none;
+        background: rgba(255,255,255,0.04);
+      }
+      .form-success {
+        display: none;
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: var(--text-primary);
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .form-success h4 {
+        color: var(--accent-green);
+        margin-bottom: 6px;
+      }
+
+      /* --- REUSABLE LIVE BROWSER SIMULATOR MODAL --- */
+      .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(11, 15, 25, 0.95);
+        backdrop-filter: blur(8px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .modal-box {
+        background: var(--bg-secondary);
+        border: 1px solid var(--card-border);
+        border-radius: 24px;
+        width: 100%;
+        max-width: 900px;
+        max-height: 90vh;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+      }
+      .modal-header {
+        padding: 24px;
+        border-bottom: 1px solid var(--card-border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .modal-title {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .modal-controls {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .device-switchers {
+        display: flex;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid var(--card-border);
+        padding: 2px;
+        border-radius: 8px;
+      }
+      .dev-switch-btn {
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 6px;
+        color: var(--text-secondary);
+        transition: var(--transition);
+      }
+      .dev-switch-btn.active {
+        background: var(--brand-blue);
+        color: #FFF;
+      }
+      .modal-close {
+        color: var(--text-secondary);
+        font-size: 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+      }
+      .modal-close:hover {
+        color: #FFF;
+      }
+      .modal-body {
+        padding: 24px;
+        display: flex;
+        justify-content: center;
+        background: #090d16;
+      }
+      .simulated-viewport {
+        width: 100%;
+        max-width: 100%;
+        height: 480px;
+        background: #111827;
+        border-radius: 12px;
+        border: 1px solid var(--card-border);
+        overflow: hidden;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+      }
+      
+      /* Simulated designs inside viewport */
+      .sim-screen-header {
+        background: #1f2937;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .sim-screen-logo {
+        font-weight: bold;
+        font-family: var(--font-display);
+      }
+      .sim-screen-body {
+        flex: 1;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        overflow-y: auto;
+      }
+      .sim-screen-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(11, 15, 25, 0.88);
+        z-index: 1;
+      }
+      .sim-screen-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: space-between;
+      }
+      .sim-center-content {
+        text-align: center;
+        max-width: 440px;
+        margin: auto;
+      }
+      .sim-title {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        line-height: 1.2;
+      }
+      .sim-desc {
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin-bottom: 20px;
+      }
+      .sim-fields-box {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 16px;
+        border-radius: 12px;
+        margin: 12px auto;
+        max-width: 300px;
+        text-align: left;
+      }
+
+      /* IMC Fitness Calculator Specifics */
+      .imc-calc-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .imc-label {
+        font-size: 10px;
+        font-weight: bold;
+        color: var(--brand-cyan);
+        display: block;
+        margin-bottom: 4px;
+      }
+      .imc-input {
+        width: 100%;
+        background: rgba(0,0,0,0.3);
+        border: 1px solid var(--card-border);
+        padding: 6px 10px;
+        border-radius: 6px;
+        color: #FFF;
+        font-size: 12px;
+      }
+      .imc-result {
+        background: var(--brand-cyan-dim);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 11px;
+        color: var(--text-primary);
+        margin-top: 10px;
+      }
+
+      /* Booking / Contact simulated flow */
+      .sim-form-input {
+        width: 100%;
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.15);
+        padding: 8px 12px;
+        border-radius: 6px;
+        color: #FFF;
+        font-size: 11px;
+        margin-bottom: 10px;
+      }
+      .sim-submit-btn {
+        width: 100%;
+        padding: 8px;
+        background: var(--brand-cyan);
+        color: #000;
+        font-weight: bold;
+        border-radius: 6px;
+        text-align: center;
+        font-size: 11px;
+      }
+
+      /* Simulated Success Toast */
+      .sim-alert {
+        background: rgba(16, 185, 129, 0.15);
+        border: 1px solid var(--accent-green);
+        color: #FFF;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        margin-top: 10px;
+        text-align: center;
+        display: none;
+      }
+
+      /* --- FOOTER --- */
+      .footer {
+        background: #070911;
+        border-top: 1px solid var(--card-border);
+        padding: 60px 0 30px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+      .footer-brand p {
+        color: var(--text-secondary);
+        font-size: 14px;
+        line-height: 1.6;
+        margin-top: 12px;
+        max-width: 320px;
+      }
+      .footer-title {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-link {
+        font-size: 14px;
+        color: var(--text-secondary);
+        transition: var(--transition);
+      }
+      .footer-link:hover {
+        color: var(--text-primary);
+        padding-left: 4px;
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--card-border);
+        padding-top: 30px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+
+      /* --- RESPONSIVE MEDIA QUERIES --- */
+      @media (max-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+          text-align: center;
+        }
+        .hero-title {
+          font-size: 42px;
+        }
+        .hero-desc {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .hero-cta {
+          justify-content: center;
+        }
+        .hero-benefits {
+          max-width: 440px;
+          margin: 0 auto;
+        }
+        .pricing-box {
+          grid-template-columns: 1fr;
+          padding: 32px;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-links, .header-actions {
+          display: none;
+        }
+        .burger {
+          display: flex;
+        }
+        .section-title {
+          font-size: 30px;
+        }
+        .solutions-banner {
+          flex-direction: column;
+          text-align: center;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- PRIMARY HEADER -->
+    <header class="header">
+      <div class="container header-container">
+        <!-- Brand Logo -->
+        <a href="#" class="logo">
+          <div class="logo-icon">B</div>
+          Byte<span>Vivid</span>
+        </a>
+
+        <!-- Desktop Navbar links -->
+        <nav class="nav-links">
+          <a href="#" class="nav-link active">Início</a>
+          <a href="#beneficios" class="nav-link">Benefícios</a>
+          <a href="#portfolio" class="nav-link">Portfólio</a>
+          <a href="#planos" class="nav-link">Planos</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="#contato" class="nav-link">Contato</a>
+        </nav>
+
+        <!-- Right Side Button Controls -->
+        <div class="header-actions">
+          <a href="https://wa.me/5513996342640?text=Olá!+Gostaria+de+um+site+profissional por assinatura da ByteVivid." target="_blank" class="btn btn-outline">
+            💬 WhatsApp
+          </a>
+          <a href="#planos" class="btn btn-primary">
+            🚀 Começar
+          </a>
+        </div>
+
+        <!-- Burger Icon for mobile navigation -->
+        <button class="burger" id="burger-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION EXPANSION -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#" class="nav-link" onclick="toggleMobileMenu()">Início</a>
+      <a href="#beneficios" class="nav-link" onclick="toggleMobileMenu()">Benefícios</a>
+      <a href="#portfolio" class="nav-link" onclick="toggleMobileMenu()">Portfólio</a>
+      <a href="#planos" class="nav-link" onclick="toggleMobileMenu()">Planos</a>
+      <a href="#faq" class="nav-link" onclick="toggleMobileMenu()">FAQ</a>
+      <a href="#contato" class="nav-link" onclick="toggleMobileMenu()">Contato</a>
+      <a href="https://wa.me/5513996342640" target="_blank" class="btn btn-outline" style="text-align: center;">💬 Falar no WhatsApp</a>
+      <a href="#planos" class="btn btn-primary" onclick="toggleMobileMenu()" style="text-align: center;">🚀 Começar Agora</a>
+    </div>
+
+    <!-- MAIN BODY SECTIONS -->
+    <main>
+
+      <!-- HERO ATTRITION BLOCK -->
+      <section class="hero" id="hero">
+        <div class="container hero-grid">
+          
+          <!-- Text left container -->
+          <div>
+            <div class="hero-tagline">
+              ✨ Sites Profissionais sob Assinatura Mensal
+            </div>
+            <h1 class="hero-title">
+              Sua Presença Digital Premium <br />
+              <span>Por Apenas R$100/Mês</span>
+            </h1>
+            <p class="hero-desc">
+              Não pague milhares de reais por um site tradicional. Tenha uma página de alta performance, moderna e totalmente otimizada com hospedagem, alterações e suporte integral inclusos na sua assinatura mensal.
+            </p>
+            <div class="hero-cta">
+              <a href="#planos" class="btn btn-primary" style="padding: 14px 28px; font-size: 15px;">
+                🚀 Garantir Meu Site
+              </a>
+              <a href="https://wa.me/5513996342640" target="_blank" class="btn btn-outline" style="padding: 14px 28px; font-size: 15px;">
+                📱 Fale Conosco
+              </a>
+            </div>
+            <div class="hero-benefits">
+              <div class="hero-benefit"><span>✓</span> Sem taxa de entrada</div>
+              <div class="hero-benefit"><span>✓</span> Entrega em até 7 dias</div>
+              <div class="hero-benefit"><span>✓</span> Suporte via WhatsApp</div>
+              <div class="hero-benefit"><span>✓</span> Alterações ilimitadas</div>
+            </div>
+          </div>
+
+          <!-- Interactive Web Sandbox Frame on Hero -->
+          <div class="hero-visual">
+            <div class="playground-tabs">
+              <button class="tab-btn active" onclick="switchHeroNiche('petcare', this)">🐶 PetCare</button>
+              <button class="tab-btn" onclick="switchHeroNiche('law', this)">⚖️ Advocacia</button>
+              <button class="tab-btn" onclick="switchHeroNiche('burger', this)">🍔 Burger</button>
+            </div>
+
+            <!-- Simulated Laptop frame -->
+            <div class="device-container">
+              <div class="device-screen">
+                <div class="device-bar">
+                  <div class="device-dots">
+                    <div class="device-dot" style="background:#ef4444"></div>
+                    <div class="device-dot" style="background:#eab308"></div>
+                    <div class="device-dot" style="background:#22c55e"></div>
+                  </div>
+                  <div class="device-domain" id="hero-device-domain">petcare.bytevivid.com.br</div>
+                  <div></div>
+                </div>
+
+                <!-- Live Dynamic Screen Inner Contents -->
+                <div class="device-content" id="hero-device-content" style="background-image: linear-gradient(rgba(15,23,42,0.88), rgba(15,23,42,0.95)), url('https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=300&q=80')">
+                  <div class="device-header">
+                    <span class="device-logo" id="hero-device-logo">🐶 PetCare Shop</span>
+                    <span>Serviços</span>
+                  </div>
+
+                  <div class="device-hero-text">
+                    <span class="device-tag">⭐ 4.9 Avaliado no Google</span>
+                    <h4 class="device-h1" id="hero-device-h1">O Melhor Cuidado para seu Pet</h4>
+                    <p class="device-p" id="hero-device-p">Agende banho, tosa ou consulta veterinária com facilidade direto pelo WhatsApp.</p>
+                    <button class="device-btn" id="hero-device-btn" style="background:#10b981;">Acessar Site</button>
+                  </div>
+
+                  <div class="device-footer">
+                    <span id="hero-device-f1">✓ Banho & Tosa</span>
+                    <span id="hero-device-f2">✓ Atendimento com Amor</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- PAIN SECTION (WARNING THE RED BAR ATTRITION) -->
+      <section class="pain-stage" id="dores">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag" style="color:var(--accent-red);">⚠️ ALERTA DE MERCADO</span>
+            <h2 class="section-title">Por Que Sua Empresa Precisa De Um Site Agora?</h2>
+            <p class="section-desc">Se o seu negócio depende apenas de redes sociais temporárias ou não tem endereço oficial na web, você está deixando de faturar diariamente.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card pain-card">
+              <div class="card-icon">✕</div>
+              <h3 class="card-title">Invisível no Google</h3>
+              <p class="card-desc">Quando clientes ideais pesquisam pelos seus serviços, eles encontram, ligam e agendam consultas diretamente com o site do seu concorrente mais próximo.</p>
+            </div>
+            <div class="card pain-card">
+              <div class="card-icon">✕</div>
+              <h3 class="card-title">Refém de Redes Sociais</h3>
+              <p class="card-desc">O Instagram e outras plataformas alteram o alcance orgânico constantemente, reduzindo sua influência e deixando suas campanhas às escuras.</p>
+            </div>
+            <div class="card pain-card">
+              <div class="card-icon">✕</div>
+              <h3 class="card-title">Falta de Credibilidade</h3>
+              <p class="card-desc">Empresas sem site ou com landing pages amadoras e lentas passam desespero, amadorismo e insegurança no fechamento de grandes contatos ou parcerias.</p>
+            </div>
+          </div>
+
+          <!-- Solution Box Action Block -->
+          <div class="solutions-banner">
+            <div class="sol-text">
+              <h3>Diga adeus à burocracia e ao amadorismo comercial.</h3>
+              <p>Nós desenvolvemos, hospedamos e mantemos seu site premium do zero sem dor de cabeça.</p>
+            </div>
+            <a href="#planos" class="btn btn-primary">Solucionar Meu Negócio</a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BENEFITS CORE SECTION -->
+      <section id="beneficios">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">💎 O QUE VOCÊ LEVA</span>
+            <h2 class="section-title font-display">Tudo Incluso na Sua Assinatura</h2>
+            <p class="section-desc">Uma única mensalidade justa que resolve definitivamente toda a presença web da sua empresa física ou e-commerce.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-icon">🛡️</div>
+              <h3 class="card-title">Design Premium Único</h3>
+              <p class="card-desc">Layout exclusivo estruturado especialmente para converter cliques passageiros do Instagram ou Google em leads de alto valor.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🚀</div>
+              <h3 class="card-title font-sans">Carregamento Ultra Veloz</h3>
+              <p class="card-desc">Otimização máxima de velocidade para o algoritmo do Google PageSpeed, evitando perda de clientes por lentidão.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">💬</div>
+              <h3 class="card-title">WhatsApp Integrado</h3>
+              <p class="card-desc">Botoões de atendimento rápidos e flutuantes posicionados cirurgicamente para as secretárias agendarem diretamente.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🕛</div>
+              <h3 class="card-title">Hospedagem Inclusa</h3>
+              <p class="card-desc">Servidores em nuvem de alto espectro monitorados contra quedas para sua empresa ficar 24 horas no ar vendendo.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">📱</div>
+              <h3 class="card-title">100% Responsivo</h3>
+              <p class="card-desc font-sans">Visual impecável e redimensionamento nativo para telas pequenas de iPhones, Androids, Tablets e Computadores.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">💖</div>
+              <h3 class="card-title">Alterações Gratuitas</h3>
+              <p class="card-desc font-sans">Precisa mudar o preço, o horário, colocar uma foto nova ou adicionar serviços? Fale no WhatsApp e atualizamos no mesmo dia!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE PREVIEW CASE GRID -->
+      <section id="portfolio" style="background-color: var(--bg-secondary);">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">🎒 NOSSOS TEMPLATES E CASOS</span>
+            <h2 class="section-title">Portfólio de Alta Conversão</h2>
+            <p class="section-desc">Escolha um estilo inicial para o seu negócio ou peça um design totalmente personalizado baseado em nossos projetos ativos.</p>
+          </div>
+
+          <div class="portfolio-grid">
+            <!-- Case PetCare -->
+            <div class="portfolio-card">
+              <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80" alt="PetCare Pet Shop" class="portfolio-img" />
+              <div class="portfolio-info">
+                <div>
+                  <div class="portfolio-tag">Pet Shop & Clínica</div>
+                  <h3 class="portfolio-title">PetCare - Pet Shop</h3>
+                  <p class="portfolio-desc">Atraia clientes para o seu pet shop com agendamento online de banho e tosa, consulta veterinária e hotel de pets.</p>
+                </div>
+                <button onclick="openLiveSimulator('petcare')" class="btn btn-primary" style="font-size:12px; width:100%;">
+                  Simular Site Ativo ⚡
+                </button>
+              </div>
+            </div>
+
+            <!-- Case Burguer House -->
+            <div class="portfolio-card">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Burguer House Fast Food" class="portfolio-img" />
+              <div class="portfolio-info">
+                <div>
+                  <div class="portfolio-tag">Gastronomia & Delivery</div>
+                  <h3 class="portfolio-title">Burguer House</h3>
+                  <p class="portfolio-desc">Cardápio premium irresistível e interface de delivery sob medida para receber centenas de pedidos automáticos via WhatsApp.</p>
+                </div>
+                <button onclick="openLiveSimulator('burger_house')" class="btn btn-primary" style="font-size:12px; width:100%;">
+                  Simular Site Ativo ⚡
+                </button>
+              </div>
+            </div>
+
+            <!-- Case Fit Performance -->
+            <div class="portfolio-card">
+              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80" alt="Fit Performance" class="portfolio-img" />
+              <div class="portfolio-info">
+                <div>
+                  <div class="portfolio-tag">Fitness & Saúde</div>
+                  <h3 class="portfolio-title">Fit Performance</h3>
+                  <p class="portfolio-desc">Plataforma dinâmica com calculadora de IMC, planos de treino personalizados e conversão otimizada com foco em consultoria esportiva.</p>
+                </div>
+                <button onclick="openLiveSimulator('fit_performance')" class="btn btn-primary" style="font-size:12px; width:100%;">
+                  Simular Site Ativo ⚡
+                </button>
+              </div>
+            </div>
+
+            <!-- Case Advocacia Santos -->
+            <div class="portfolio-card">
+              <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" alt="Santos Advocacia" class="portfolio-img" />
+              <div class="portfolio-info">
+                <div>
+                  <div class="portfolio-tag font-sans">Serviços Jurídicos</div>
+                  <h3 class="portfolio-title">Santos Advocacia</h3>
+                  <p class="portfolio-desc">Página de alta conversão para escritórios jurídicos, com destaque para áreas de especialidade, perfil profissional e contato rápido.</p>
+                </div>
+                <button onclick="openLiveSimulator('advocacia_santos')" class="btn btn-primary" style="font-size:12px; width:100%;">
+                  Simular Site Ativo ⚡
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING TABLE SECTOR -->
+      <section id="planos">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">💰 INVESTIMENTO INTELIGENTE</span>
+            <h2 class="section-title">O Melhor Custo-Benefício do Brasil</h2>
+            <p class="section-desc">Esqueça grandes orçamentos ou compras de domínios caros. Adquira sua presença oficial na modalidade de assinatura flexível.</p>
+          </div>
+
+          <div class="pricing-box">
+            <!-- Comparison Table on Left -->
+            <div class="pricing-compare">
+              <h3 class="card-title font-sans">Veja quanto você economiza hoje:</h3>
+              <div class="compare-item">
+                <div class="compare-title">Agência de Criação Tradicional</div>
+                <div class="compare-price" style="color:var(--text-secondary);">R$ 3.000+ <span>(Cobrado de entrada)</span></div>
+                <p class="card-desc" style="font-size:12px; margin-top:5px;">Necessita pagar hospedagem separadamente e cobra alto por qualquer alteração básica de texto.</p>
+              </div>
+              <div class="compare-item highlight">
+                <div class="compare-title" style="color:var(--brand-cyan);">Assinatura Mensal ByteVivid</div>
+                <div class="compare-price" style="color:#FFF;">R$ 100 <span>/mês fixos</span></div>
+                <p class="card-desc" style="font-size:12px; margin-top:5px; color:#94a3b8;">Hospedagem profissional incluída, SSL, suporte premium e atualizações gratuitas sem custo extra.</p>
+              </div>
+            </div>
+
+            <!-- Highlight Subscription Offer Box on Right -->
+            <div class="pricing-deal">
+              <div class="pricing-header">
+                <span class="pricing-plan">🔥 PLANO ASSINATURA COMPLETA</span>
+                <span class="pricing-plan" style="background:var(--accent-green); color:#000; font-weight:bold;">Sem fidelidade</span>
+              </div>
+              <div>
+                <div class="pricing-value">R$ 100<span> /mês</span></div>
+                <p class="card-desc" style="font-size:13px; margin-top:6px;">Cancele quando quiser sem multas ou pegadinhas de cartório.</p>
+              </div>
+              <div class="pricing-features">
+                <div class="pricing-feature"><span>✓</span> Desenvolvimento do Site Profissional</div>
+                <div class="pricing-feature"><span>✓</span> Servidores de Hospedagem Inclusos</div>
+                <div class="pricing-feature"><span>✓</span> Link WhatsApp Estratégico</div>
+                <div class="pricing-feature"><span>✓</span> Alterações gratuitas ilimitadas</div>
+                <div class="pricing-feature"><span>✓</span> Certificado SSL de Segurança Ativo</div>
+                <div class="pricing-feature"><span>✓</span> Layout celular e desktop rápido</div>
+              </div>
+              <a href="#contato" class="btn btn-primary" style="text-align:center; padding: 14px 20px;">🚀 Quero Meu Site ByteVivid</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMELINE HOW IT WORKS -->
+      <section class="timeline" id="comofunciona">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag font-mono">⚡ ETAPAS RÁPIDAS</span>
+            <h2 class="section-title">Como Funciona o Processo?</h2>
+            <p class="section-desc">Criar seu site oficial é mais simples do que pedir delivery. Veja os 4 passos até o lançamento oficial.</p>
+          </div>
+
+          <div class="timeline-steps">
+            <div class="timeline-step">
+              <div class="step-num">01</div>
+              <h3 class="step-title">Escolha o Tema</h3>
+              <p class="step-desc">Selecione um de nossos modelos de conversão ou realizamos um briefing rápido para construir do zero baseado no seu gosto.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="step-num">02</div>
+              <h3 class="step-title">Envie Seus Dados</h3>
+              <p class="step-desc">Você envia as fotos do seu negócio, os principais textos informativos, telefones de contato e logo que deseja usar.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="step-num">03</div>
+              <h3 class="step-title">Criamos em 7 dias</h3>
+              <p class="step-desc">Nossa equipe desenvolve, revisa a performance em celulares e implementa todos os links úteis de atendimento.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="step-num">04</div>
+              <h3 class="step-title">Site 100% no Ar</h3>
+              <p class="step-desc">Publicamos o site oficialmente nos servidores de nuvem. Oferecemos segurança SSL e fazemos modificações ilimitadas grátis.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS SECTION -->
+      <section class="testimonials-section" id="depoimentos">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">⭐ DEPOIMENTOS DE CLIENTES</span>
+            <h2 class="section-title">Quem Confia Em Nós</h2>
+            <p class="section-desc">Empresários e profissionais liberais que mudaram de patamar fechando agendamentos todos os dias.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card testimonial-card">
+              <div class="testimonial-rating">★★★★★</div>
+              <p class="testimonial-quote">"Contratar o site por assinatura da ByteVivid foi a melhor escolha para o meu atelier de bolos. Clientes chegam do Google toda semana comentando do visual rápido!"</p>
+              <div class="testimonial-profile">
+                <div class="testimonial-avatar font-mono">MC</div>
+                <div>
+                  <h4 class="testimonial-name">Marcela Costa</h4>
+                  <div class="testimonial-role">Doce Prime Confeitaria</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card testimonial-card">
+              <div class="testimonial-rating">★★★★★</div>
+              <p class="testimonial-quote">"Outros pet shops gastaram uma fortuna em agências complicadas. Paguei apenas R$100 mensais na minha assinatura e os agendamentos de banho e tosa chegam direto no nosso WhatsApp."</p>
+              <div class="testimonial-profile">
+                <div class="testimonial-avatar font-mono">DR</div>
+                <div>
+                  <h4 class="testimonial-name">Dr. Daniel Ramos</h4>
+                  <div class="testimonial-role font-sans">PetCare - Pet Shop</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card testimonial-card">
+              <div class="testimonial-rating">★★★★★</div>
+              <p class="testimonial-quote">"O suporte deles é espetacular. Mandei alterações de fotos no fim de semana e em menos de 2 horas o site já estava atualizado. Recomendo de olhos fechados."</p>
+              <div class="testimonial-profile">
+                <div class="testimonial-avatar font-mono">AS</div>
+                <div>
+                  <h4 class="testimonial-name">Amanda Silva</h4>
+                  <div class="testimonial-role">Fitness Personal Trainer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ ACCORDIONS -->
+      <section id="faq">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">💬 DÚVIDAS FREQUENTES</span>
+            <h2 class="section-title">Perguntas Comuns</h2>
+            <p class="section-desc">Respondemos às principais dúvidas para você assinar com total segurança jurídica e clareza.</p>
+          </div>
+
+          <div class="faq-box">
+            <div class="faq-item">
+              <button class="faq-trigger" onclick="toggleFaq(this)">
+                <span>Existe taxa de cancelamento ou contrato de fidelidade?</span>
+                <span class="faq-chevron">▶</span>
+              </button>
+              <div class="faq-content">
+                <p>Nenhum de nossos planos de assinatura possui carência de fidelidade. Caso desista do serviço, você pode cancelar a qualquer momento sem nenhuma espécie de multa contratual ou taxa de quebra de serviços.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" onclick="toggleFaq(this)">
+                <span>O que acontece se eu quiser alterar informações do meu site?</span>
+                <span class="faq-chevron">▶</span>
+              </button>
+              <div class="faq-content">
+                <p>Todas as alterações básicas — como inserção de novos serviços, troca de telefones, mudança de horário comercial ou novas fotografias — são totalmente grátis e inclusas na assinatura. Basta solicitar para nossa equipe via WhatsApp que resolvemos de forma ágil para você!</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" onclick="toggleFaq(this)">
+                <span>Eu preciso comprar hospedagem ou domínio fora?</span>
+                <span class="faq-chevron">▶</span>
+              </button>
+              <div class="faq-content">
+                <p>Não há necessidade de contratar serviços terceiros. A hospedagem profissional está 100% inclusa nos nossos servidores premium. Nós também providenciamos subdomínios gratuitos, ou ligamos o seu domínio próprio comercial (.com.br) já ativo.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" onclick="toggleFaq(this)">
+                <span>O site é responsivo para tela de celular?</span>
+                <span class="faq-chevron">▶</span>
+              </button>
+              <div class="faq-content">
+                <p>Sim. O desenvolvimento é focado primeiramente de forma otimizada para smartphones (mobile-first), proporcionando carregamento acelerado do menu flutuante em 4G/5G, legibilidade superior de fontes e botões clicáveis ampliados.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEAD CAPTURE FORM SECTION -->
+      <section id="contato" class="contact-section" style="background-color: var(--bg-secondary);">
+        <div class="container contact-grid">
+          
+          <!-- Info Details Left -->
+          <div class="contact-info">
+            <div>
+              <span class="section-tag">📞 CONTATE-NOS AGORA</span>
+              <h2 class="section-title">Pronto para Conquistar Mais Clientes?</h2>
+              <p class="section-desc" style="margin-bottom:20px;">Fale conosco hoje mesmo. Preencha o formulário e nossa equipe entrará em contato para te enviar uma proposta de design sem compromisso!</p>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">💬</div>
+              <div>
+                <h4 class="contact-item-title">WhatsApp de Atendimento</h4>
+                <p class="contact-item-desc">+55 (13) 99634-2640</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">⚡</div>
+              <div>
+                <h4 class="contact-item-title">Suporte da ByteVivid</h4>
+                <p class="contact-item-desc">Disponível em dias úteis para atualizações rápidas.</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div>
+                <h4 class="contact-item-title">Atuação Nacional</h4>
+                <p class="contact-item-desc font-sans">Empresas parceiras ativas em todo o Brasil.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pure CSS Form Container Right -->
+          <div class="contact-form-box">
+            <div class="form-success" id="form-success-alert">
+              <h4>✓ Solicitação Enviada!</h4>
+              <p>Obrigado! Em instantes enviaremos a apresentação detalhada no seu WhatsApp.</p>
+            </div>
+
+            <form id="prospect-form" onsubmit="handleFormSubmit(event)">
+              <h3 class="form-title">Proposta Sem Compromisso</h3>
+              <p class="form-p">Preencha os campos abaixo e entraremos em contato.</p>
+              
+              <div class="form-group">
+                <label class="form-label" for="full-name">Nome Completo</label>
+                <input class="form-control" type="text" id="full-name" required placeholder="Ex: Marcela Costa" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-phone">WhatsApp (com DDD)</label>
+                <input class="form-control" type="tel" id="contact-phone" required placeholder="Ex: (13) 99634-2640" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="niche-select">Seu Segmento de Atuação</label>
+                <select class="form-control" id="niche-select" required>
+                  <option value="">Selecione seu nicho...</option>
+                  <option value="saude">🩺 Clínica ou Consultório Médico</option>
+                  <option value="direito">⚖️ Escritório de Advocacia</option>
+                  <option value="restaurante">🍔 Restaurante ou Delivery</option>
+                  <option value="personal">💪 Fitness / Personal Trainer</option>
+                  <option value="outro">✨ Outros Serviços</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="form-message">Breve Descrição do Negócio</label>
+                <textarea class="form-control" id="form-message" rows="3" placeholder="Comente brevemente o que deseja alcançar..."></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit" style="width: 100%; padding: 14px 20px;">
+                🚀 Solicitar Meu Site Profissional
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- INLINE BRAND FOOTER -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon">B</div>
+            Byte<span>Vivid</span>
+          </a>
+          <p>Presença digital de alta performance por assinaturas acessíveis sem complicações.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Links úteis</h4>
+          <div class="footer-links">
+            <a href="#beneficios" class="footer-link">Benefícios</a>
+            <a href="#portfolio" class="footer-link">Portfólio</a>
+            <a href="#planos" class="footer-link font-sans">Planos & Preços</a>
+            <a href="#faq" class="footer-link">FAQ Comum</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Contato e Suporte</h4>
+          <div class="footer-links">
+            <span class="footer-link">📍 Praia Grande - SP</span>
+            <span class="footer-link">✉️ bytevividcontato@gmail.com</span>
+            <span class="footer-link">📞 +55 (13) 99634-2640</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 ByteVivid. Todos os direitos reservados. CNPJ: 00.000.000/0001-00</p>
+      </div>
+    </footer>
+
+
+    <!-- RESPONSIVE LIVE PREMIUM POPUP SIMULATOR BOX -->
+    <div class="modal" id="simulator-modal">
+      <div class="modal-box">
+        
+        <div class="modal-header">
+          <div class="modal-title">
+            <span id="modal-segment-emoji">🐶</span>
+            <span id="modal-segment-title">PetCare - Pet Shop</span>
+          </div>
+          
+          <div class="modal-controls">
+            <!-- Viewport switches -->
+            <div class="device-switchers">
+              <button class="dev-switch-btn active" id="btn-device-desktop" onclick="resizeSimulatorViewport('desktop')">Monitor</button>
+              <button class="dev-switch-btn" id="btn-device-tablet" onclick="resizeSimulatorViewport('tablet')">Tablet</button>
+              <button class="dev-switch-btn" id="btn-device-mobile" onclick="resizeSimulatorViewport('mobile')">Celular</button>
+            </div>
+            <button class="modal-close" onclick="closeLiveSimulator()">✕</button>
+          </div>
+        </div>
+
+        <!-- Simulator Frame Wrapping Interactive Applets within the Popup Sandbox -->
+        <div class="modal-body">
+          <div class="simulated-viewport" id="simulated-viewport">
+            
+            <!-- Simulated Browser header -->
+            <div class="sim-screen-header">
+              <span class="sim-screen-logo" id="sim-screen-logo">PetCare Shop</span>
+              <span style="opacity: 0.8;" id="sim-screen-phone-bar">📞 (13) 99634-2640</span>
+            </div>
+
+            <!-- Dynamic screen layout with custom templates -->
+            <div class="sim-screen-body" id="sim-screen-body">
+              <div class="sim-screen-overlay"></div>
+              
+              <div class="sim-screen-content" id="sim-screen-content">
+                <!-- Inner contents dynamically generated based on niche -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div style="padding: 24px; border-top:1px solid var(--card-border); text-align:center; font-size:14px; color:var(--text-secondary);">
+          Gostou deste estilo? Ativamos o seu site profissional por <strong>R$ 100/mês</strong>. 
+          <br />
+          <button class="btn btn-primary" style="margin-top:10px; font-size:13px;" onclick="closeLiveSimulatorAndGoContact()">🚀 Preencher Solicitação Rápida</button>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- PURE VANILLA JAVASCRIPT STATE CONTROLLER -->
+    <script>
+      // Toggle Mobile expanding navigation menu
+      function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const burger = document.getElementById('burger-btn');
+        if (menu.style.display === 'flex') {
+          menu.style.display = 'none';
+        } else {
+          menu.style.display = 'flex';
+        }
+      }
+
+      // --- HERO PORTFOLIO MULTI-THEME SELECTOR ---
+      const heroNiches = {
+        petcare: {
+          domain: 'petcare.bytevivid.com.br',
+          logo: '🐶 PetCare Shop',
+          title: 'O Melhor Cuidado para seu Pet',
+          desc: 'Agende banho, tosa ou consulta veterinária com facilidade direto pelo WhatsApp.',
+          btnBg: '#10b981',
+          f1: '✓ Banho & Tosa',
+          f2: '✓ Atendimento com Amor',
+          bg: 'linear-gradient(to bottom, rgba(15,23,42,0.88), rgba(15,23,42,0.95)), url("https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=300&q=80")'
+        },
+        law: {
+          domain: 'advocacia.bytevivid.com.br',
+          logo: '⚖️ Advocacia Silva',
+          title: 'Defesa Jurídica Rigorosa & Ágil',
+          desc: 'Assessoria jurídica para empresas e causas civis com total sigilo e altíssima credibilidade profissional.',
+          btnBg: '#c2410c',
+          f1: '✓ Sigilo absoluto',
+          f2: '✓ Advogados experientes',
+          bg: 'linear-gradient(to bottom, rgba(15,23,42,0.88), rgba(15,23,42,0.95)), url("https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=300&q=80")'
+        },
+        burger: {
+          domain: 'burger.bytevivid.com.br',
+          logo: '🍔 Burger Prime',
+          title: 'Sabor Artesanal Extra Suculento',
+          desc: 'Peça no conforto da sua casa os burgers artesanais defumados em madeira nobre e grelhados com perfeição.',
+          btnBg: '#eab308',
+          f1: '✓ Entrega rápida (30m)',
+          f2: '✓ Ingredientes selecionados',
+          bg: 'linear-gradient(to bottom, rgba(15,23,42,0.88), rgba(15,23,42,0.95)), url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80")'
+        }
+      };
+
+      function switchHeroNiche(nicheKey, element) {
+        // Toggle tab highlights
+        const tabs = document.querySelectorAll('.playground-tabs .tab-btn');
+        tabs.forEach(t => t.classList.remove('active'));
+        element.classList.add('active');
+
+        // Apply dynamic info mockup updates
+        const config = heroNiches[nicheKey];
+        document.getElementById('hero-device-domain').innerText = config.domain;
+        document.getElementById('hero-device-logo').innerText = config.logo;
+        document.getElementById('hero-device-h1').innerText = config.title;
+        document.getElementById('hero-device-p').innerText = config.desc;
+        
+        const btn = document.getElementById('hero-device-btn');
+        btn.style.backgroundColor = config.btnBg;
+        
+        document.getElementById('hero-device-f1').innerText = config.f1;
+        document.getElementById('hero-device-f2').innerText = config.f2;
+        document.getElementById('hero-device-content').style.backgroundImage = config.bg;
+      }
+
+      // --- FAQ ACCORDIONS TRIGGER ---
+      function toggleFaq(btn) {
+        const item = btn.parentElement;
+        const currentActive = document.querySelector('.faq-item.active');
+        const content = item.querySelector('.faq-content');
+        
+        if (currentActive && currentActive !== item) {
+          currentActive.classList.remove('active');
+          currentActive.querySelector('.faq-content').style.maxHeight = null;
+        }
+
+        item.classList.toggle('active');
+        if (item.classList.contains('active')) {
+          content.style.maxHeight = content.scrollHeight + "px";
+        } else {
+          content.style.maxHeight = null;
+        }
+      }
+
+      // --- CONTACT LEAD FORM SUBMISSION HANDLING ---
+      function handleFormSubmit(event) {
+        event.preventDefault();
+        
+        // Simulating robust request API post
+        const name = document.getElementById('full-name').value;
+        const phone = document.getElementById('contact-phone').value;
+        const niche = document.getElementById('niche-select').value;
+        const msg = document.getElementById('form-message').value;
+
+        // Visual feedback
+        document.getElementById('prospect-form').reset();
+        const successBox = document.getElementById('form-success-alert');
+        successBox.style.display = "block";
+        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      // --- RESPONISVE LIVE BROWSER PREVIEW SIMULATOR ---
+      let activeSimNiche = 'petcare';
+
+      const simNicheData = {
+        petcare: {
+          emoji: '🐶',
+          title: 'PetCare - Pet Shop',
+          logo: '🐶 PetCare Shop',
+          phone: '📞 (13) 99634-2640',
+          bgImg: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80',
+          appletHtml: `
+            <div class="sim-scroll-page" style="height:100%; overflow-y:auto; text-align:left; color:#FFF; font-family:var(--font-sans); display:flex; flex-direction:column; scroll-behavior:smooth;" id="petcare-page-container">
+              <style>
+                .sim-nav { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.05); background:rgba(15,23,42,0.95); position:sticky; top:0; z-index:50; backdrop-filter:blur(4px); }
+                .sim-nav-title { font-family:var(--font-display); font-weight:800; font-size:12px; display:flex; align-items:center; gap:6px; }
+                .sim-nav-links { display:flex; gap:10px; font-size:9px; opacity:0.8; }
+                .sim-hero { padding:20px 16px; background:linear-gradient(rgba(16,185,129,0.12), transparent); border-bottom:1px solid rgba(255,255,255,0.04); flex-shrink:0; }
+                .sim-tag { display:inline-block; font-size:8px; background:rgba(16,185,129,0.15); color:#34d399; font-weight:bold; padding:2px 8px; border-radius:30px; margin-bottom:8px; }
+                .sim-hero-title { font-family:var(--font-display); font-size:18px; font-weight:800; line-height:1.2; margin-bottom:6px; }
+                .sim-hero-desc { font-size:11px; opacity:0.8; line-height:1.4; margin-bottom:12px; }
+                .sim-hero-btn { background:#10b981; border:none; color:#000; font-weight:bold; font-size:10px; padding:6px 12px; border-radius:8px; cursor:pointer; }
+                .sim-section-header { font-family:var(--font-display); font-size:12px; font-weight:800; margin:16px 16px 8px 16px; border-left:3px solid #10b981; padding-left:8px; text-transform:uppercase; tracking-widest:1px; color:#34d399; }
+                .sim-services-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 16px; }
+                @media (max-width:550px) { .sim-services-grid { grid-template-columns:1fr; } }
+                .sim-srv-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; display:flex; flex-direction:column; justify-content:space-between; }
+                .sim-srv-emoji { font-size:14px; margin-bottom:4px; }
+                .sim-srv-name { font-weight:bold; font-size:10px; margin-bottom:2px; }
+                .sim-srv-desc { font-size:9px; opacity:0.7; line-height:1.3; }
+                .sim-srv-price { font-size:9px; color:#34d399; font-weight:bold; margin-top:6px; display:block; }
+                .sim-calc-box { margin:16px; background:rgba(15,23,42,0.95); border:1px solid rgba(16,185,129,0.25); padding:12px; border-radius:16px; }
+                .sim-calc-label { font-size:9px; font-weight:bold; opacity:0.8; margin-bottom:4px; display:block; text-transform:uppercase; color:#94a3b8; }
+                .sim-size-btn-group { display:flex; gap:6px; margin-bottom:12px; }
+                .sim-size-btn { flex:1; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); color:#94a3b8; font-size:9px; font-weight:bold; padding:6px; border-radius:8px; cursor:pointer; transition:all 0.2s; }
+                .sim-size-btn.active { background:#10b981; border-color:#10b981; color:#000; }
+                .sim-option-item { display:flex; align-items:center; gap:8px; background:rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.03); padding:8px; border-radius:10px; margin-bottom:6px; font-size:10px; cursor:pointer; }
+                .sim-option-item input { accent-color:#10b981; }
+                .sim-total-box { display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.5); padding:10px; border-radius:10px; margin-top:12px; border:1px solid rgba(255,255,255,0.04); }
+                .sim-total-price { color:#34d399; font-size:12px; font-weight:bold; font-family:var(--font-mono); }
+                .sim-calc-submit { font-weight:bold; font-size:10px; background:#10b981; color:#000; border:none; padding:6px 12px; border-radius:8px; cursor:pointer; }
+                .sim-feedback { margin:16px; background:rgba(255,255,255,0.01); padding:12px; border-radius:12px; font-size:9px; border:1px solid rgba(255,255,255,0.03); }
+                .feedback-stars { color:#fbbf24; margin-bottom:2px; }
+                .feedback-quote { opacity:0.8; font-style:italic; line-height:1.3; }
+                .feedback-author { font-weight:bold; margin-top:4px; display:block; font-size:8px; color:#e2e8f0; }
+                .sim-footer { padding:12px; background:rgba(0,0,0,0.15); border-top:1px solid rgba(255,255,255,0.04); text-align:center; font-size:8px; opacity:0.5; }
+              </style>
+              
+              <!-- Header -->
+              <div class="sim-nav">
+                <div class="sim-nav-title">🐶 PetCare Shop</div>
+                <div class="sim-nav-links">
+                  <span style="cursor:pointer;" onclick="scrollToSimCalcStage()">Serviços</span>
+                  <span style="cursor:pointer;" onclick="scrollToSimCalcStage()">Preços</span>
+                </div>
+              </div>
+              
+              <!-- Hero -->
+              <div class="sim-hero">
+                <span class="sim-tag">⭐ 4.9 NO GOOGLE (500+ AVALIAÇÕES)</span>
+                <div class="sim-hero-title">O Melhor Cuidado Para Seu Amigo! ❤️</div>
+                <div class="sim-hero-desc">Banhos perfumados, tosas especializadas de raça e atendimento veterinário com dedicação integral na Praia Grande.</div>
+                <button class="sim-hero-btn" onclick="scrollToSimCalcStage()">📅 Ver Preço & Agendar</button>
+              </div>
+              
+              <!-- Services Section -->
+              <div class="sim-section-header">Serviços Completos</div>
+              <div class="sim-services-grid">
+                <div class="sim-srv-card">
+                  <div>
+                    <div class="sim-srv-emoji">🧼</div>
+                    <div class="sim-srv-name">Banho & Tosa</div>
+                    <div class="sim-srv-desc">Shampoo hipoalergênico premium, secagem e corte.</div>
+                  </div>
+                  <span class="sim-srv-price">A partir de R$ 50</span>
+                </div>
+                <div class="sim-srv-card">
+                  <div>
+                    <div class="sim-srv-emoji">🩺</div>
+                    <div class="sim-srv-name">Consulta Vet</div>
+                    <div class="sim-srv-desc">Check-ups completos de saúde preventiva com ótimos médicos.</div>
+                  </div>
+                  <span class="sim-srv-price">R$ 100 Fixo</span>
+                </div>
+                <div class="sim-srv-card">
+                  <div>
+                    <div class="sim-srv-emoji">🏨</div>
+                    <div class="sim-srv-name">Hospedagem</div>
+                    <div class="sim-srv-desc">Creche montada e diversão com espaço amplo de lazer.</div>
+                  </div>
+                  <span class="sim-srv-price">Desde R$ 40/dia</span>
+                </div>
+                <div class="sim-srv-card">
+                  <div>
+                    <div class="sim-srv-emoji">🚕</div>
+                    <div class="sim-srv-name">Táxi Dog</div>
+                    <div class="sim-srv-desc">Coleta e entrega climatizada e segura no seu lar.</div>
+                  </div>
+                  <span class="sim-srv-price">R$ 15 Fixo</span>
+                </div>
+              </div>
+              
+              <!-- Booking Price Estimator Form -->
+              <div class="sim-section-header" id="sim-estimate-title">Orçamento na Hora</div>
+              <div class="sim-calc-box" id="sim-calc-widget">
+                <label class="sim-calc-label">Nome do seu Pet:</label>
+                <input class="imc-input" style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); padding:8px 10px; border-radius:8px; color:#FFF; font-size:11px; width:100%; margin-bottom:12px; outline:none;" type="text" id="sim-pet-name" placeholder="Ex: Pipoca, Floquinho" />
+                
+                <span class="sim-calc-label">Tamanho / Porte:</span>
+                <div class="sim-size-btn-group">
+                  <button class="sim-size-btn active" id="pet-sz-p" onclick="setSimPetSize('P')">Pequeno</button>
+                  <button class="sim-size-btn" id="pet-sz-m" onclick="setSimPetSize('M')">Médio</button>
+                  <button class="sim-size-btn" id="pet-sz-g" onclick="setSimPetSize('G')">Grande</button>
+                </div>
+                
+                <span class="sim-calc-label">Selecione Adicionais:</span>
+                <label class="sim-option-item">
+                  <input type="checkbox" id="srv-banho" checked onchange="runSimPetcareEstimate()" />
+                  <span style="margin-left:4px;">🧼 Banho Completo <small id="banho-sub-label">(R$ 50)</small></span>
+                </label>
+                <label class="sim-option-item">
+                  <input type="checkbox" id="srv-tosa" onchange="runSimPetcareEstimate()" />
+                  <span style="margin-left:4px;">✂️ Tosa Higiênica/Raça <small id="tosa-sub-label">(+R$ 15)</small></span>
+                </label>
+                <label class="sim-option-item">
+                  <input type="checkbox" id="srv-hidratacao" onchange="runSimPetcareEstimate()" />
+                  <span style="margin-left:4px;">💧 Hidratação Brilho <small id="hid-sub-label">(+R$ 20)</small></span>
+                </label>
+                <label class="sim-option-item">
+                  <input type="checkbox" id="srv-consulta" onchange="runSimPetcareEstimate()" />
+                  <span style="margin-left:4px;">🩺 Consulta de Saúde (+R$ 100)</span>
+                </label>
+                
+                <div class="sim-total-box">
+                  <div>
+                    <span style="font-size:8px; opacity:0.7; display:block; text-transform:uppercase;">Preço Estimado:</span>
+                    <span class="sim-total-price" id="sim-petcare-total">R$ 50,00</span>
+                  </div>
+                  <button class="sim-calc-submit" onclick="submitSimPetcareBooking()">Solicitar Horário</button>
+                </div>
+              </div>
+              
+              <!-- Testimonial -->
+              <div class="sim-feedback">
+                <div class="feedback-stars">★★★★★</div>
+                <div class="feedback-quote">"O Floquinho ama vir pro PetCare! Ele volta cheiroso e feliz. Agendo o pacote completo direto pelo site com as opções e preço na hora."</div>
+                <div class="feedback-author">- Mariana S., mãe do Floquinho</div>
+              </div>
+              
+              <!-- Footer description -->
+              <div class="sim-footer">
+                🐶 PetCare Shop &copy; 2026. Av. Presidente Kennedy, Praia Grande - SP.
+              </div>
+            </div>
+          `
+        },
+        law: {
+          emoji: '⚖️',
+          title: 'Silva & Associados Escritório de Advocacia',
+          logo: '⚖️ Advocacia Silva',
+          phone: '📞 (11) 99321-7654',
+          bgImg: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80',
+          appletHtml: `
+            <div class="sim-center-content">
+              <span class="device-tag">⚖️ ADVOCACIA ATIVA</span>
+              <h2 class="sim-title">Defesa Jurídica Especializada corporativa</h2>
+              <p class="sim-desc">Agilidade processual, consultores sérios e total sigilo para proteger seus direitos.</p>
+              
+              <div class="sim-fields-box">
+                <span class="imc-label">✓ Digite seu nome para contato:</span>
+                <input class="sim-form-input" type="text" placeholder="Nome completo" id="sim-law-name" />
+                <button class="sim-submit-btn" style="background:#b45309;" onclick="triggerClientSimAlert('Advogado avisado!')">Falar com Advogado</button>
+              </div>
+              <div class="sim-alert" id="sim-screen-alert-box">✓ Feito! Entraremos em contato.</div>
+            </div>
+          `
+        },
+        burger: {
+          emoji: '🍔',
+          title: 'Prime Burger Delivery',
+          logo: '🍔 Burger Prime',
+          phone: '📞 (11) 97777-6666',
+          bgImg: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
+          appletHtml: `
+            <div class="sim-center-content">
+              <span class="device-tag">🍔 PRIME DELIVERY</span>
+              <h2 class="sim-title">Nossos Hambúrgueres de Fogo Ativos</h2>
+              <p class="sim-desc">Entregamos na sua mesa em no máximo 30 minutos, crocante e quentinho.</p>
+              
+              <div class="sim-fields-box" style="text-align:center;">
+                <span class="imc-label">💥 SELECIONE O SEU BURGER:</span>
+                <select class="sim-form-input" id="sim-food-choice" onchange="calculateBurgerCost()">
+                  <option value="25">🍔 Smash Burger Clássico (R$ 25)</option>
+                  <option value="35">🔥 Double Bacon Cheddar (R$ 35)</option>
+                  <option value="42">👑 Monster Prime Smoked (R$ 42)</option>
+                </select>
+                <div style="font-size:12px; font-weight:bold; margin-bottom:10px;" id="sim-food-total">Total: R$ 25</div>
+                <button class="sim-submit-btn" style="background:#f59e0b; color:#000;" onclick="triggerClientSimAlert('Pedido enviado com sucesso!')">Enviar Pedido Hoje</button>
+              </div>
+              <div class="sim-alert" id="sim-screen-alert-box">🍔 Cozinha preparando!</div>
+            </div>
+          `
+        },
+        fitness: {
+          emoji: '💪',
+          title: 'Amanda Fit Personal Portfolio',
+          logo: '💪 Amanda Personal Trainer',
+          phone: '📞 (11) 96666-5555',
+          bgImg: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80',
+          appletHtml: `
+            <div class="sim-center-content">
+              <span class="device-tag">💪 CALCULADORA DE IMC EXCLUSIVA</span>
+              <h2 class="sim-title" style="font-size:18px;">Meça seu IMC e Solicite sua Ficha</h2>
+              
+              <div class="sim-fields-box">
+                <div class="imc-calc-grid">
+                  <div>
+                    <span class="imc-label">Peso (kg):</span>
+                    <input class="imc-input" value="70" type="number" id="imc-weight" oninput="calculateSimulatorBmi()" />
+                  </div>
+                  <div>
+                    <span class="imc-label">Altura (m):</span>
+                    <input class="imc-input" value="1.75" type="number" step="0.01" id="imc-height" oninput="calculateSimulatorBmi()" />
+                  </div>
+                </div>
+                
+                <div class="imc-result" id="imc-result-text">Seu IMC: 22.9 (Normal)</div>
+                
+                <button class="sim-submit-btn" style="background:#10B981; color:#000; margin-top:10px;" onclick="triggerClientSimAlert('Ficha solicitada!')">Receber Ficha Personalizada</button>
+              </div>
+              <div class="sim-alert" id="sim-screen-alert-box">✓ Amanda Fitness avisada!</div>
+            </div>
+          `
+        }
+      };
+
+      function openLiveSimulator(nicheKey) {
+        const urls = {
+          petcare: 'https://pauloprogra.github.io/PetCare-Pet-SHop/#inicio',
+          burger_house: 'https://pauloprogra.github.io/Burguer-House/',
+          fit_performance: 'https://pauloprogra.github.io/Fit-Perfomance/',
+          law: 'https://silvaadvocacia.bytevivid.com',
+          advocacia_santos: 'https://pauloprogra.github.io/Advocacia-Santos/'
+        };
+        const url = urls[nicheKey] || 'https://pauloprogra.github.io/PetCare-Pet-SHop/#inicio';
+        window.open(url, '_blank', 'noreferrer,noopener');
+      }
+
+      function closeLiveSimulator() {
+        document.getElementById('simulator-modal').style.display = 'none';
+      }
+
+      function closeLiveSimulatorAndGoContact() {
+        closeLiveSimulator();
+        document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Change dimensions on viewport to simulate Tablet vs Mobile vs Desktop in popup box
+      function resizeSimulatorViewport(device) {
+        const viewport = document.getElementById('simulated-viewport');
+        const btns = document.querySelectorAll('.dev-switch-btn');
+        btns.forEach(b => b.classList.remove('active'));
+
+        if (device === 'desktop') {
+          viewport.style.width = '100%';
+          document.getElementById('btn-device-desktop').classList.add('active');
+        } else if (device === 'tablet') {
+          viewport.style.width = '640px';
+          document.getElementById('btn-device-tablet').classList.add('active');
+        } else if (device === 'mobile') {
+          viewport.style.width = '340px';
+          document.getElementById('btn-device-mobile').classList.add('active');
+        }
+      }
+
+      // Simulated Burger price calculation on user selection change
+      function calculateBurgerCost() {
+        const select = document.getElementById('sim-food-choice');
+        const price = select.value;
+        document.getElementById('sim-food-total').innerText = `Total: R$ ${price}`;
+      }
+
+      // --- PETCARE SIMULATOR CALCULATOR ENGINE ---
+      let currentSimPetSize = 'P';
+
+      function setSimPetSize(size) {
+        currentSimPetSize = size;
+        ['P', 'M', 'G'].forEach(sz => {
+          const btn = document.getElementById('pet-sz-' + sz.toLowerCase());
+          if (btn) btn.classList.remove('active');
+        });
+        const activeBtn = document.getElementById('pet-sz-' + size.toLowerCase());
+        if (activeBtn) activeBtn.classList.add('active');
+
+        // Update labels dynamically based on size prices
+        const banhoPrice = size === 'P' ? 50 : size === 'M' ? 65 : 80;
+        const tosaPrice = size === 'P' ? 15 : size === 'M' ? 20 : 25;
+        const hidPrice = size === 'P' ? 20 : size === 'M' ? 25 : 30;
+
+        const lblBanho = document.getElementById('banho-sub-label');
+        const lblTosa = document.getElementById('tosa-sub-label');
+        const lblHid = document.getElementById('hid-sub-label');
+
+        if (lblBanho) lblBanho.innerText = '(R$ ' + banhoPrice + ')';
+        if (lblTosa) lblTosa.innerText = '(+R$ ' + tosaPrice + ')';
+        if (lblHid) lblHid.innerText = '(+R$ ' + hidPrice + ')';
+
+        runSimPetcareEstimate();
+      }
+
+      function runSimPetcareEstimate() {
+        const size = currentSimPetSize || 'P';
+        let total = 0;
+        
+        const hasBanho = document.getElementById('srv-banho') ? document.getElementById('srv-banho').checked : false;
+        const hasTosa = document.getElementById('srv-tosa') ? document.getElementById('srv-tosa').checked : false;
+        const hasHid = document.getElementById('srv-hidratacao') ? document.getElementById('srv-hidratacao').checked : false;
+        const hasConsult = document.getElementById('srv-consulta') ? document.getElementById('srv-consulta').checked : false;
+
+        if (hasBanho) {
+          total += size === 'P' ? 50 : size === 'M' ? 65 : 80;
+        }
+        if (hasTosa) {
+          total += size === 'P' ? 15 : size === 'M' ? 20 : 25;
+        }
+        if (hasHid) {
+          total += size === 'P' ? 20 : size === 'M' ? 25 : 30;
+        }
+        if (hasConsult) {
+          total += 100;
+        }
+
+        const totalEl = document.getElementById('sim-petcare-total');
+        if (totalEl) {
+          totalEl.innerText = 'R$ ' + total + ',00';
+        }
+        return total;
+      }
+
+      function submitSimPetcareBooking() {
+        const petNameInput = document.getElementById('sim-pet-name');
+        const petName = petNameInput ? petNameInput.value.trim() : "";
+        const sizeName = currentSimPetSize === 'P' ? 'Pequeno' : currentSimPetSize === 'M' ? 'Médio' : 'Grande';
+        const total = runSimPetcareEstimate();
+        
+        let msg = `Agendamento solicitado com sucesso!`;
+        if (petName) {
+          msg = `Agendamento para ${petName} (${sizeName}) recebido! Total: R$ ${total},00`;
+        } else {
+          msg = `Agendamento para pet deporte ${sizeName} recebido! Total: R$ ${total},00`;
+        }
+
+        triggerClientSimAlert(msg);
+      }
+
+      function scrollToSimCalcStage() {
+        const container = document.getElementById('petcare-page-container');
+        const target = document.getElementById('sim-estimate-title');
+        if (container && target) {
+          container.scrollTo({
+            top: target.offsetTop - 10,
+            behavior: 'smooth'
+          });
+        }
+      }
+
+      // Realtime simulator fitness IMC calculations
+      function calculateSimulatorBmi() {
+        const weight = parseFloat(document.getElementById('imc-weight').value);
+        const height = parseFloat(document.getElementById('imc-height').value);
+        
+        if (weight > 0 && height > 0) {
+          const bmi = (weight / (height * height)).toFixed(1);
+          let classif = 'Normal';
+          if (bmi < 18.5) classif = 'Abaixo do peso';
+          else if (bmi >= 25 && bmi < 30) classif = 'Sobrepeso';
+          else if (bmi >= 30) classif = 'Obesidade';
+
+          document.getElementById('imc-result-text').innerText = `Seu IMC: ${bmi} (${classif})`;
+        } else {
+          document.getElementById('imc-result-text').innerText = 'Insira peso e altura.';
+        }
+      }
+
+      // Inside Simulator User action feedbacks
+      function triggerClientSimAlert(msg) {
+        const alertBox = document.getElementById('sim-screen-alert-box');
+        alertBox.innerText = `✓ ${msg}`;
+        alertBox.style.display = 'block';
+        setTimeout(() => {
+          alertBox.style.display = 'none';
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

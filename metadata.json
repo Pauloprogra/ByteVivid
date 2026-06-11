@@ -1,0 +1,6 @@
+{
+  "name": "ByteVivid",
+  "description": "Landing page moderna e de alta conversão para criação de sites profissionais por assinatura.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
